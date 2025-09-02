@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Teşekkürler</title>
+  <style>
+    body {
+      margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(to bottom, #f0fdf4, #ffffff);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      color:#0f172a; text-align:center; padding:24px;
+    }
+    .wrap { width:min(720px, 92vw); }
+    h1 { margin:0 0 8px; font-size:clamp(22px,3.6vw,32px); font-weight:700; }
+    p  { margin:0 0 16px; color:#475569; font-size:clamp(14px,2.5vw,16px); }
+    .line { margin-top:8px; font-size:clamp(16px,3vw,18px); color:#334155; font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Teşekkürler! LCV’niz alındı.</h1>
+    <p>Katılım bilginiz başarıyla kaydedildi.</p>
+    <div id="summary" class="line">—</div>
+  </div>
+
+  <script>
+    const p = new URLSearchParams(location.search);
+    const nameParam = p.get("name") || "";
+    const attending = p.get("attending") || ""; // "katiliyorum" | "katilamiyorum"
+    const guests = p.get("guests") || "0";
+
+    const name = nameParam.toLocaleUpperCase("tr-TR");
+
+    let summary = "";
+    if (attending === "katiliyorum") {
+      summary = `${name} • Katılıyor • Kişi sayısı: ${guests}`;
+    } else if (attending === "katilamiyorum") {
+      summary = `${name} • Katılamıyor`;
+    } else {
+      summary = name || "-";
+    }
+
+    document.getElementById("summary").textContent = summary;
+  </script>
+</body>
+</html>
